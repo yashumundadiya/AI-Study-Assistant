@@ -25,7 +25,7 @@ def extract_pdf_text(uploaded_file):
 
 def ask_gemini(prompt, document_text, api_key):
     client = genai.Client(api_key=api_key)
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+   model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     # Keep the prompt bounded so very large PDFs do not overwhelm the request.
     context = document_text[:80000]
     response = client.models.generate_content(
